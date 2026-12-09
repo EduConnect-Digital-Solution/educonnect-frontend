@@ -10,7 +10,6 @@ import ScheduleButton from "./ScheduleButton.jsx";
 // TODO: make header floating with dynamic stickyness when scroll
 
 export const Header = () => {
-    const [openDropdown, setOpenDropdown] = useState(null);
     const [mobileOpen, setMobileOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
@@ -75,8 +74,6 @@ export const Header = () => {
                     <div
                         key={item.label}
                         className="relative "
-                        onMouseEnter={() => item.hasDropdown && setOpenDropdown(item.label)}
-                        onMouseLeave={() => setOpenDropdown(null)}
                     >
                         <button onClick={() => handleNavClick(item.key)} className="flex hover:cursor-pointer items-center gap-1 text-gray-700 hover:text-teal-700 transition-colors">
                             {item.label}

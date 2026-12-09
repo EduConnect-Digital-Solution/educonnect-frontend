@@ -1,8 +1,8 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {useLocation} from "react-router-dom";
 import {Images} from "../components/images.jsx";
-import {features, reasons, stakeholders, why_choose_us_reasons, faqs, tutorials} from "../utils/imports.jsx";
-import {ArrowRight, ChevronLeft, ChevronRight, Play, Send} from 'lucide-react';
+import {features, reasons, stakeholders, why_choose_us_reasons, faqs} from "../utils/imports.jsx";
+import {ArrowRight} from 'lucide-react';
 import {Icons} from "../components/icons.jsx";
 import { MapPin, Mail, Phone} from 'lucide-react';
 import ContactPage from "./ContactForm.jsx";
@@ -15,10 +15,6 @@ import 'aos/dist/aos.css';
 import {SEO} from "../SEO.jsx";
 // TODO: change home page services section wording about the student services
 export const Home = () => {
-    const [activeReason, setActiveReason] = useState(0);
-    const scrollContainerRef = useRef(null);
-    const [canScrollLeft, setCanScrollLeft] = useState(false);
-    const [canScrollRight, setCanScrollRight] = useState(true);
     const [openIndex, setOpenIndex] = useState(0);
     const location = useLocation();
 
@@ -35,32 +31,6 @@ export const Home = () => {
 
     const toggleFAQ = (index) => {
         setOpenIndex(openIndex === index ? null : index);
-    };
-
-    const scroll = (direction) => {
-        const container = scrollContainerRef.current;
-        if (container) {
-            const scrollAmount = direction === 'left' ? -400 : 400;
-            container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-
-            setTimeout(() => {
-                checkScrollButtons();
-            }, 300);
-        }
-    };
-
-    const checkScrollButtons = () => {
-        const container = scrollContainerRef.current;
-        if (container) {
-            setCanScrollLeft(container.scrollLeft > 0);
-            setCanScrollRight(
-                container.scrollLeft < container.scrollWidth - container.clientWidth - 10
-            );
-        }
-    };
-
-    const handleVideoClick = (videoUrl) => {
-        window.open(videoUrl, '_blank');
     };
 
     const mapNavKeytoID = useCallback((key) => {
