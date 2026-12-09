@@ -43,3 +43,17 @@ This project is a responsive marketing website focused on:
 
 ---
  
+## Deploying to Cloudflare
+
+The site is a static Vite SPA deployed as a Cloudflare Worker with static assets.
+
+```bash
+npm ci
+npx wrangler login   # once per machine, or set CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
+npm run deploy       # builds and deploys to Cloudflare
+```
+
+`wrangler.jsonc` holds the Worker name and serves `index.html` for client-side routes, so
+`/pricing`, `/contact` and `/legal-documents/...` work on refresh. Attach a custom domain from
+the Worker's settings in the Cloudflare dashboard. Use `npm run cf:preview` to run the built
+site locally with Wrangler before deploying.
