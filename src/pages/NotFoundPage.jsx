@@ -1,13 +1,9 @@
 import React from 'react';
-import { ArrowLeft, Home, Search } from 'lucide-react';
+import { Home, Search } from 'lucide-react';
 import {Images} from "../components/images.jsx";
 import {NavLink} from "react-router-dom";
 
 export const NotFoundPage = () => {
-    const goBack = () => {
-        window.history.back();
-    };
-
     const goHome = () => {
         window.location.href = '/';
     };
