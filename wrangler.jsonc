@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deploy of the built Vite app (npm run build -> dist/).
+  "name": "educonnect-frontend",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for client-side routes such as /pricing and /legal-documents.
+    "not_found_handling": "single-page-application"
+  }
+}
