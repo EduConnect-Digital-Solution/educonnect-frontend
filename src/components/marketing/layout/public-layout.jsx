@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './header';
 import { Footer } from './footer';
+import { ScrollReveals } from '../ui/scroll-reveals';
 import '@/styles/marketing.css';
 import '@/styles/public-pages.css';
 
@@ -23,5 +24,6 @@ export function PublicLayout({ title, children, className = '' }) {
     <Header />
     <main id="main-content">{children}</main>
     <Footer />
+    <ScrollReveals />
   </div>;
 }

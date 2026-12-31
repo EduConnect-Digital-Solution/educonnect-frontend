@@ -910,3 +910,101 @@ ul, ol { padding: 0; list-style: none; }
   .mobile-nav { margin-top: 8px; border-radius: 16px; }
 }
 
+/* ==========================================================================
+   Motion & micro-interactions
+   ========================================================================== */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-visual-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes highlight-in {
+  from { transform: rotate(-7deg) scale(0.86); }
+  to { transform: rotate(-2deg) scale(1); }
+}
+@keyframes panel-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes menu-in {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pop-in {
+  0% { opacity: 0; scale: 0.9; }
+  65% { scale: 1.03; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes faq-answer-in {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Hero entrance (runs on load; no JS required) */
+.hero-copy > * { animation: hero-rise 0.75s cubic-bezier(.22,.7,.3,1) both; }
+.hero-copy > *:nth-child(1) { animation-delay: 0.04s; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.2s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.28s; }
+.hero-copy > *:nth-child(5) { animation-delay: 0.36s; }
+.highlight { animation: highlight-in 0.55s 0.38s cubic-bezier(.22,.7,.3,1) both; }
+.hero-visual { animation: hero-visual-in 0.85s 0.16s cubic-bezier(.22,.7,.3,1) both; }
+.hero-trust li { animation: hero-rise 0.5s 0.46s cubic-bezier(.22,.7,.3,1) both; }
+.hero-trust li:nth-child(2) { animation-delay: 0.52s; }
+.hero-trust li:nth-child(3) { animation-delay: 0.58s; }
+
+/* Sub-page heroes */
+.page-hero .container > * { animation: hero-rise 0.65s cubic-bezier(.22,.7,.3,1) both; }
+.page-hero .container > *:nth-child(1) { animation-delay: 0.04s; }
+.page-hero .container > *:nth-child(2) { animation-delay: 0.1s; }
+.page-hero .container > *:nth-child(3) { animation-delay: 0.16s; }
+.page-hero .container > *:nth-child(4) { animation-delay: 0.24s; }
+.page-hero .container > *:nth-child(5) { animation-delay: 0.32s; }
+.page-hero .container > *:nth-child(6) { animation-delay: 0.4s; }
+.legal-page .crumbs { animation: hero-rise 0.55s cubic-bezier(.22,.7,.3,1) both; }
+.legal-intro > * { animation: hero-rise 0.65s cubic-bezier(.22,.7,.3,1) both; }
+.legal-intro > *:nth-child(1) { animation-delay: 0.04s; }
+.legal-intro > *:nth-child(2) { animation-delay: 0.1s; }
+.legal-intro > *:nth-child(3) { animation-delay: 0.18s; }
+.legal-intro > *:nth-child(4) { animation-delay: 0.26s; }
+
+/* Scroll reveal — classes are only added by ScrollReveals for below-fold elements */
+[data-reveal] {
+  transition:
+    opacity 0.65s cubic-bezier(.22,.7,.3,1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(.22,.7,.3,1) var(--reveal-delay, 0ms);
+}
+[data-reveal].reveal-pending { opacity: 0; transform: translateY(18px); }
+
+/* Feature panel + FAQ + menu transitions */
+.panel:not([hidden]) { animation: panel-in 0.38s cubic-bezier(.22,.7,.3,1) both; }
+.panel:not([hidden]) .mock { animation: panel-in 0.5s 0.06s cubic-bezier(.22,.7,.3,1) both; }
+.panel:not([hidden]) .stat-box strong { animation: pop-in 0.45s 0.16s cubic-bezier(.22,.7,.3,1) both; }
+.mobile-nav:not([hidden]) { animation: menu-in 0.22s ease both; }
+.faq-item[open] .faq-answer { animation: faq-answer-in 0.28s ease both; }
+
+/* Micro-interactions live on child elements so they never fight the reveal transition */
+.btn:hover { transform: translateY(-1px); }
+.btn-pill { transition: background 160ms ease, transform 160ms ease; }
+.btn-pill:hover { transform: translateY(-1px); }
+.trust-icon { transition: transform 0.2s ease; }
+.trust-item:hover .trust-icon { transform: translateY(-2px) scale(1.05) rotate(-3deg); }
+.step-num { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.step:hover .step-num { transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgba(16, 72, 137, 0.65); }
+.socials a { transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 180ms ease; }
+.socials a:hover { transform: translateY(-2px); }
+.faq-item summary { transition: color 150ms ease; }
+.faq-item summary:hover { color: var(--brand-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .hero-visual, .highlight, .hero-trust li,
+  .page-hero .container > *, .legal-page .crumbs, .legal-intro > *,
+  .panel:not([hidden]), .panel:not([hidden]) .mock,
+  .panel:not([hidden]) .stat-box strong, .mobile-nav:not([hidden]),
+  .faq-item[open] .faq-answer { animation: none !important; }
+  [data-reveal], [data-reveal].reveal-pending { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+

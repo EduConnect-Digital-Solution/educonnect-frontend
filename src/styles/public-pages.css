@@ -623,3 +623,22 @@ table.compare tbody tr:hover td { background: #f8fbff; }
 @media (max-width: 680px) {
   .not-found-actions .btn { width: 100%; }
 }
+
+/* ---------- Page motion & micro-interactions ---------- */
+.plan-reveal { display: flex; min-width: 0; }
+.plan-reveal > .plan-card { flex: 1; }
+.plan-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+@media (hover: hover) and (min-width: 768px) {
+  .plan-card:hover { transform: translateY(-5px); box-shadow: 0 34px 66px -36px rgba(16, 72, 137, 0.5); }
+  .plan-card--premium:hover { box-shadow: 0 40px 74px -34px rgba(7, 29, 53, 0.7); }
+}
+.choose-letter { transition: transform 0.2s ease; }
+.choose-card:hover .choose-letter { transform: rotate(-6deg) scale(1.08); }
+.doc-link .icon { transition: transform 0.18s ease; }
+.doc-link:hover .icon { transform: translate(1px, -1px); }
+.form-success { animation: pop-in 0.35s cubic-bezier(.22,.7,.3,1) both; }
+.compare-mobile { animation: panel-in 0.25s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .form-success, .compare-mobile { animation: none !important; }
+  .plan-card:hover { transform: none; }
+}

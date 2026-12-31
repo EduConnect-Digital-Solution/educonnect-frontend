@@ -19,7 +19,7 @@ const steps = [
 export function HowItWorks() {
 	return <section id="how-it-works" className="section how" aria-labelledby="how-title">
 		<div className="container">
-			<div className="how-head">
+			<div className="how-head" data-reveal>
 				<div>
 					<p className="eyebrow">How it works</p>
 					<h2 id="how-title">From paper to live in 2–4 weeks.</h2>
@@ -27,7 +27,7 @@ export function HowItWorks() {
 				<p className="how-intro">We set up with you, not just hand you a login. Training for your admins and teachers is included.</p>
 			</div>
 			<ol className="steps" role="list">
-				{steps.map((step, index) => <li className="step" key={step.title}>
+				{steps.map((step, index) => <li className="step" key={step.title} data-reveal style={{ '--reveal-delay': `${index * 90}ms` }}>
 					<span className="step-num">0{index + 1}</span>
 					<h3>{step.title}</h3>
 					<p>{step.description}</p>

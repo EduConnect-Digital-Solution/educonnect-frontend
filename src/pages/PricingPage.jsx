@@ -2,6 +2,7 @@ import { ArrowRight, Check, Plus, ShieldCheck, TrendingUp, Zap } from 'lucide-re
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PublicLayout } from "@/components/marketing/layout/public-layout";
+import { FaqMotion } from "@/components/marketing/ui/faq-motion";
 
 const basicHighlights = [
     "Admin Dashboard & User Management",
@@ -185,7 +186,7 @@ function ComparisonView() {
             <button type="button" aria-pressed={activeTab === 'premium'} onClick={() => setActiveTab('premium')}>Premium Plan</button>
         </div>
 
-        <div className="compare-mobile">
+        <div className="compare-mobile" key={activeTab}>
             {comparisonData.map((section) => <div className="compare-group" key={section.title}>
                 <div className="compare-group-head">{section.title}</div>
                 {section.items.map((item) => <div className="compare-mobile-item" key={item.name}>
@@ -218,15 +219,15 @@ export const PricingPage = () => {
 
             <section className="trust-strip" aria-label="Why schools choose EduConnect">
                 <div className="container trust-grid trust-grid--3">
-                    <div className="trust-item">
+                    <div className="trust-item" data-reveal>
                         <span className="trust-icon"><Zap className="icon" aria-hidden="true" /></span>
                         <div><strong>Fast Implementation</strong><span>Onboarding and training support get your school up and running</span></div>
                     </div>
-                    <div className="trust-item">
+                    <div className="trust-item" data-reveal style={{ '--reveal-delay': '70ms' }}>
                         <span className="trust-icon"><ShieldCheck className="icon" aria-hidden="true" /></span>
                         <div><strong>Role-Based Security</strong><span>Granular role-based access control across all user types</span></div>
                     </div>
-                    <div className="trust-item">
+                    <div className="trust-item" data-reveal style={{ '--reveal-delay': '140ms' }}>
                         <span className="trust-icon"><TrendingUp className="icon" aria-hidden="true" /></span>
                         <div><strong>Scalable Solution</strong><span>Start with Basic and grow into Premium as your school's needs evolve</span></div>
                     </div>
@@ -236,21 +237,25 @@ export const PricingPage = () => {
             <section className="section plans-section">
                 <div className="container">
                     <div className="plans-grid">
-                        <PlanCard
-                            plan="Basic"
-                            price="150,000"
-                            description="For schools needing core digital tools"
-                            note="Core records, portals, attendance and gradebook."
-                            features={basicHighlights}
-                        />
-                        <PlanCard
-                            plan="Premium"
-                            price="350,000"
-                            description="Complete solution with automation and analytics"
-                            note="Everything in Basic, plus automation and advanced insights."
-                            features={premiumHighlights}
-                            isPremium
-                        />
+                        <div className="plan-reveal" data-reveal>
+                            <PlanCard
+                                plan="Basic"
+                                price="150,000"
+                                description="For schools needing core digital tools"
+                                note="Core records, portals, attendance and gradebook."
+                                features={basicHighlights}
+                            />
+                        </div>
+                        <div className="plan-reveal" data-reveal style={{ '--reveal-delay': '90ms' }}>
+                            <PlanCard
+                                plan="Premium"
+                                price="350,000"
+                                description="Complete solution with automation and analytics"
+                                note="Everything in Basic, plus automation and advanced insights."
+                                features={premiumHighlights}
+                                isPremium
+                            />
+                        </div>
                     </div>
                     <p className="plan-footnote">Prices are per term. Upgrade or downgrade between terms — our team walks you through the switch.</p>
                 </div>
@@ -258,29 +263,31 @@ export const PricingPage = () => {
 
             <section className="section compare-section">
                 <div className="container">
-                    <div className="section-head">
+                    <div className="section-head" data-reveal>
                         <p className="eyebrow">Detailed comparison</p>
                         <h2>Detailed Feature Comparison</h2>
                         <p>Everything you need to choose the right plan for your school</p>
                     </div>
-                    <ComparisonView />
+                    <div data-reveal style={{ '--reveal-delay': '80ms' }}>
+                        <ComparisonView />
+                    </div>
                 </div>
             </section>
 
             <section className="section choose-section">
                 <div className="container">
-                    <div className="section-head">
+                    <div className="section-head" data-reveal>
                         <p className="eyebrow">Plan guide</p>
                         <h2>How to Choose Your Plan</h2>
                     </div>
                     <div className="choose-grid">
-                        <div className="choose-card">
+                        <div className="choose-card" data-reveal>
                             <h3><span className="choose-letter">B</span> Choose Basic If...</h3>
                             <ul role="list">
                                 {chooseBasic.map((item) => <li key={item}><span className="tick"><Check className="icon" aria-hidden="true" /></span>{item}</li>)}
                             </ul>
                         </div>
-                        <div className="choose-card choose-card--premium">
+                        <div className="choose-card choose-card--premium" data-reveal style={{ '--reveal-delay': '90ms' }}>
                             <h3><span className="choose-letter">P</span> Choose Premium If...</h3>
                             <ul role="list">
                                 {choosePremium.map((item) => <li key={item}><span className="tick"><Check className="icon" aria-hidden="true" /></span>{item}</li>)}
@@ -292,12 +299,12 @@ export const PricingPage = () => {
 
             <section className="section faq" id="pricing-faq">
                 <div className="container faq-narrow">
-                    <div className="section-head">
+                    <div className="section-head" data-reveal>
                         <p className="eyebrow">Pricing FAQs</p>
                         <h2>Frequently Asked Questions</h2>
                     </div>
                     <div className="faq-list">
-                        {pricingFaqs.map((faq, index) => <details className="faq-item" name="pricing-faq" key={faq.question} open={index === 0}>
+                        {pricingFaqs.map((faq, index) => <details className="faq-item" name="pricing-faq" key={faq.question} open={index === 0} data-reveal style={{ '--reveal-delay': `${index * 55}ms` }}>
                             <summary>
                                 {faq.question}
                                 <span className="faq-plus"><Plus className="icon" aria-hidden="true" /></span>
@@ -310,7 +317,7 @@ export const PricingPage = () => {
 
             <section className="page-cta-wrap">
                 <div className="container">
-                    <div className="page-cta">
+                    <div className="page-cta" data-reveal>
                         <div>
                             <p className="eyebrow eyebrow--gold">Still deciding?</p>
                             <h2>Let's map it to your school.</h2>
@@ -326,6 +333,7 @@ export const PricingPage = () => {
                     </div>
                 </div>
             </section>
+            <FaqMotion />
         </PublicLayout>
     );
 };

@@ -33,14 +33,14 @@ export default function Contact() {
 
     <section id="enquiry" className="section contact-main">
       <div className="container contact-layout">
-        <div className="form-card">
+        <div className="form-card" data-reveal>
           <h2>Your school enquiry</h2>
           <p className="form-sub">Share a few details and we'll come back with next steps and a time to talk.</p>
           <ContactPage idPrefix="contact" />
         </div>
 
         <aside className="contact-aside">
-          <div className="contact-card">
+          <div className="contact-card" data-reveal style={{ '--reveal-delay': '80ms' }}>
             <p className="eyebrow eyebrow--gold">Talk to a person</p>
             <h2>We'll help you plan your setup.</h2>
             <p>No pressure and no generic sales deck — we look at your classes, fees and priorities with you.</p>
@@ -65,7 +65,7 @@ export default function Contact() {
             <p className="contact-small">Prefer email? Write to {company.email} — we usually reply within one working day.</p>
           </div>
 
-          <div className="next-steps">
+          <div className="next-steps" data-reveal style={{ '--reveal-delay': '160ms' }}>
             <h3>What happens next</h3>
             <ol role="list">
               {nextSteps.map((step, index) => <li key={step.title}>
@@ -80,7 +80,7 @@ export default function Contact() {
 
     <section id="schedule-meet" className="section schedule-section-light">
       <div className="container">
-        <div className="schedule-card">
+        <div className="schedule-card" data-reveal>
           <div className="schedule-copy">
             <p className="eyebrow">Schedule a meeting</p>
             <h2>Pick a time that works.</h2>
