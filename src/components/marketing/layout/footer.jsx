@@ -1,49 +1,55 @@
-import { ArrowUpRight } from "lucide-react";
-import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaTiktok } from "react-icons/fa6";
-import { company, legalLinks, navigation, socialLinks } from "@/content/marketing/site";
-import { Container } from "@/components/marketing/ui/container";
+import { Link } from 'react-router-dom';
+import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaTiktok } from 'react-icons/fa6';
+import { company, legalLinks, socialLinks, schoolApp } from '@/content/marketing/site';
+import whiteLogo from '@/assets/branding/educonnect-logo-white.png';
+
 const socialLogos = { Facebook: FaFacebookF, X: FaXTwitter, LinkedIn: FaLinkedinIn, TikTok: FaTiktok };
+
 export function Footer() {
-	return <footer className="site-footer">
-      <Container>
-        <div className="footer-top">
-          <div className="footer-brand">
-            <a href="/#home" aria-label="EduConnect home" className="footer-logo">
-              <img src="/brand/educonnect-logo.png" alt="EduConnect" width={330} height={137} />
-            </a>
-            <p>
-              Connecting school operations and communities.
-            </p>
-            <nav className="social-links" aria-label="Social media">
-              {socialLinks.map((link) => {
-                const Logo = socialLogos[link.label];
-                return <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="w-11 justify-center" title={link.label} aria-label={`EduConnect on ${link.label} (opens in new tab)`}>
-                  <Logo size={22} aria-hidden="true" focusable="false" />
-                </a>;
-              })}
-            </nav>
-          </div>
-          <nav className="footer-nav" aria-label="Footer navigation">
-            <h2>Explore</h2>
-            <a href="/contact">Contact us</a>
-            {navigation.slice(1).map((link) => <a key={link.href} href={link.href}>
-                {link.label}
-              </a>)}
-          </nav>
-          <nav className="footer-nav" aria-label="Legal policies">
-            <h2>Legal</h2>
-            {legalLinks.map((link) => <a key={link.href} href={link.href}>
-                {link.label}
-                <ArrowUpRight size={12} aria-hidden="true" />
-              </a>)}
+  return <footer className="site-footer">
+    <div className="container">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <Link to="/" aria-label="EduConnect home">
+            <img src={whiteLogo} alt="EduConnect" width="330" height="137" />
+          </Link>
+          <p>Connecting school operations and communities — built for Nigerian schools.</p>
+          <nav className="socials" aria-label="Social media">
+            {socialLinks.map((link) => {
+              const Logo = socialLogos[link.label];
+              return <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" title={link.label} aria-label={`EduConnect on ${link.label} (opens in new tab)`}>
+                <Logo size={16} aria-hidden="true" focusable="false" />
+              </a>;
+            })}
           </nav>
         </div>
-        <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} {company.name}. All rights reserved.
-          </p>
-          <a href="/#home">Back to top ↑</a>
-        </div>
-      </Container>
-    </footer>;
+
+        <nav className="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <Link to="/#features">Features</Link>
+          <Link to="/#how-it-works">How it works</Link>
+          <Link to="/pricing">Pricing</Link>
+          <Link to="/#faqs">FAQs</Link>
+        </nav>
+
+        <nav className="footer-col" aria-label="Company">
+          <h3>Company</h3>
+          <Link to="/contact">Contact us</Link>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <a href={schoolApp.login}>Log in</a>
+          <a href={schoolApp.register}>Get started</a>
+        </nav>
+
+        <nav className="footer-col" aria-label="Legal">
+          <h3>Legal</h3>
+          {legalLinks.map((link) => <Link key={link.href} to={link.href}>{link.label}</Link>)}
+        </nav>
+      </div>
+
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+        <Link to="/#home">Back to top ↑</Link>
+      </div>
+    </div>
+  </footer>;
 }

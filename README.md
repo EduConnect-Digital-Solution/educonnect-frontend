@@ -37,7 +37,7 @@ Public components live in `src/components/marketing`, content in `src/content/ma
 
 ## Branding and retained content
 
-All active logo references, including the favicon, use the same primary asset: `public/brand/educonnect-logo.png`. Replace that file to update the primary logo consistently. A separate white brand variant is retained in `src/assets/branding` for future use.
+All active blue logo references, including the favicon, use the same primary asset: `public/brand/educonnect-logo.png`. Replace that file to update the primary logo consistently. The white/gold variant in `src/assets/branding/educonnect-logo-white.png` is used on the dark glass header capsule and the footer.
 
 Legal and pricing source documents live in `src/Mds`. The cookie policy and pricing Markdown are retained as source material even where a current route does not consume them. Do not remove or silently rewrite legal content.
 
@@ -53,6 +53,23 @@ Legal and pricing source documents live in `src/Mds`. The cookie policy and pric
 Set `VITE_SITE_URL` to the public canonical origin (defaults to `https://educonnect.com.ng`). Indexing requires both `VITE_ALLOW_INDEXING=true` and a production deployment. Vercel supplies `VERCEL_ENV`; other hosts must explicitly set `VITE_DEPLOY_ENV=production`. Defaults and previews stay `noindex`. Unknown routes stay `noindex` even on production. Canonical and social metadata use the retained primary logo and update across public routes. Static HTML contains homepage metadata; this Vite SPA does not provide server-rendered metadata for every route.
 
 Keep the review branch behind Vercel Deployment Protection. Repository code cannot enable project protection; verify it in Vercel before deploying. Production domain and environment changes require separate approval.
+
+### Cloudflare Workers
+
+The site is also a static-assets Cloudflare Worker. `wrangler.jsonc` points Wrangler at `dist/` and serves `index.html` for client-side routes (`/pricing`, `/contact`, `/legal-documents/...`), and `public/_redirects` remains in place for the alternate static-host flow.
+
+```bash
+npm ci
+npx wrangler login   # once per machine, or set CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
+npm run deploy       # builds and deploys to Cloudflare
+npm run cf:preview   # runs the built site locally with Wrangler
+```
+
+For a Cloudflare deployment to be indexable, set `VITE_DEPLOY_ENV=production` and `VITE_ALLOW_INDEXING=true` alongside `VITE_SITE_URL`. Without `VITE_DEPLOY_ENV=production` the site stays `noindex` even on the custom domain. Attach the custom domain from the Worker's settings in the Cloudflare dashboard.
+
+## Header and page chrome
+
+The shared public header is a fixed floating capsule. On the homepage it starts as a dark glass capsule over the hero and turns into a solid white capsule once the hero scrolls away; every other public page starts solid. The homepage uses a split hero with floating product cards, a trust strip, a five-tab feature showcase (Fees & payments first), a 2–4 week setup timeline, six FAQs and a pricing/contact CTA band. Pricing, Contact, Legal and Not Found pages share the same capsule header, footer, buttons and page-hero styling, with a mobile document switcher and collapsible "On this page" list on legal pages.
 
 ## Maintenance
 
