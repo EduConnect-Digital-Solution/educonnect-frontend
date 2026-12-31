@@ -1,34 +1,39 @@
-import { Container } from "@/components/marketing/ui/container";
-import { SectionHeading } from "@/components/marketing/ui/section-heading";
 const steps = [
 	{
-		title: "Tell us what you need",
-		description: "Share your school’s priorities."
+		title: 'Tell us about your school',
+		description: 'Share your classes, subjects, fees and priorities. We map the setup around how your school runs.',
+		meta: 'Intro conversation',
 	},
 	{
-		title: "Plan your setup",
-		description: "Choose your tools and onboarding plan."
+		title: 'We import & configure',
+		description: 'Students, guardians, classes, subjects and fee structures go in with you — check-first before anything goes live.',
+		meta: 'Week 1–2',
 	},
 	{
-		title: "Bring your team on board",
-		description: "Get ready to work together."
-	}
+		title: 'Go live',
+		description: 'Teachers mark attendance and results, parents pay fees online and receive updates on their phones.',
+		meta: 'Week 2–4',
+	},
 ];
+
 export function HowItWorks() {
-	return <section id="how-it-works" className="section how-section" aria-labelledby="how-title">
-      <Container>
-        <div className="how-intro">
-          <SectionHeading title="Getting started is simple." id="how-title" />
-        </div>
-        <ol className="steps">
-          {steps.map((step, i) => <li key={step.title}>
-              <span className="step-number">0{i + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </div>
-            </li>)}
-        </ol>
-      </Container>
-    </section>;
+	return <section id="how-it-works" className="section how" aria-labelledby="how-title">
+		<div className="container">
+			<div className="how-head">
+				<div>
+					<p className="eyebrow">How it works</p>
+					<h2 id="how-title">From paper to live in 2–4 weeks.</h2>
+				</div>
+				<p className="how-intro">We set up with you, not just hand you a login. Training for your admins and teachers is included.</p>
+			</div>
+			<ol className="steps" role="list">
+				{steps.map((step, index) => <li className="step" key={step.title}>
+					<span className="step-num">0{index + 1}</span>
+					<h3>{step.title}</h3>
+					<p>{step.description}</p>
+					<span className="step-meta">{step.meta}</span>
+				</li>)}
+			</ol>
+		</div>
+	</section>;
 }

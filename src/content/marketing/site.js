@@ -12,20 +12,20 @@ export const navigation = [
 		href: "/#features"
 	},
 	{
-		label: "How It Works",
+		label: "How it works",
 		href: "/#how-it-works"
 	},
 	{
 		label: "Pricing",
-        href: "/pricing"
-    },
-    {
-        label: "FAQs",
+		href: "/pricing"
+	},
+	{
+		label: "FAQs",
 		href: "/#faqs"
 	},
 	{
 		label: "Contact",
-		href: "/#contact"
+		href: "/contact"
 	}
 ];
 export const company = {

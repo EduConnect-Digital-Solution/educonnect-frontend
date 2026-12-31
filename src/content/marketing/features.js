@@ -1,58 +1,72 @@
 export const features = [
 	{
+		id: "fees",
+		label: "Fees & payments",
+		audience: "For school owners & bursars",
+		heading: "School fees, finally under control.",
+		description: "Publish fee structures, collect online or record transfers, and issue receipts that parents can keep.",
+		highlights: [
+			"Term invoices generated automatically",
+			"Paystack, transfer or cash with receipts",
+			"Outstanding balances by class or family"
+		],
+		ctaLabel: "See fees in action",
+		previewTitle: "Term 2 fees · JSS 2B"
+	},
+	{
 		id: "administration",
 		label: "Administration",
-		eyebrow: "A clearer school day",
-		heading: "School records, organised.",
-		description: "Manage student records, classes and attendance in one place.",
-		highlights: [
-			"Student and class records",
-			"Attendance management",
-			"School reporting"
-		],
 		audience: "For school leaders",
+		heading: "School records, organised.",
+		description: "Students, guardians, staff, classes and attendance — searchable in one place.",
+		highlights: [
+			"Student & guardian profiles",
+			"One-tap attendance registers",
+			"Clean CSV import of existing records"
+		],
+		ctaLabel: "See administration",
 		previewTitle: "School overview"
 	},
 	{
 		id: "academics",
 		label: "Academics",
-		eyebrow: "Academic records",
-		heading: "Assessments to report cards.",
-		description: "Keep assessments, results and report cards organised.",
+		audience: "For teachers & exam officers",
+		heading: "From assessments to report cards.",
+		description: "Capture scores once, track progress across the term, and publish branded report cards.",
 		highlights: [
-			"Assessment records",
-			"Result processing",
-			"Digital report cards"
+			"Weighted assessments & grading schemes",
+			"Class broadsheets & rankings",
+			"Report cards parents can download"
 		],
-		audience: "For teachers",
-		previewTitle: "Assessment overview"
+		ctaLabel: "See academics",
+		previewTitle: "Assessment records"
 	},
 	{
 		id: "communication",
 		label: "Communication",
-		eyebrow: "School updates",
+		audience: "For schools & families",
 		heading: "Keep parents in the picture.",
-		description: "Share school activities, attendance and academic progress with parents.",
+		description: "Share notices, attendance alerts and results updates — so parents hear from school early and clearly.",
 		highlights: [
-			"School activity updates",
-			"Attendance information",
-			"Academic progress updates"
+			"Absence alerts sent the same day",
+			"School notices & event reminders",
+			"Results and report-card notifications"
 		],
-		audience: "For schools and families",
-		previewTitle: "School updates"
+		ctaLabel: "See communication",
+		previewTitle: "Parent updates"
 	},
 	{
 		id: "analytics",
 		label: "Analytics",
-		eyebrow: "Performance insights",
-		heading: "See where support is needed.",
-		description: "Spot attendance patterns and see where students need support.",
-		highlights: [
-			"Academic performance reports",
-			"Attendance summaries",
-			"Student progress tracking"
-		],
 		audience: "For school leaders",
-		previewTitle: "Performance overview"
+		heading: "See where support is needed.",
+		description: "Spot attendance patterns and subject trends early, so teachers and parents can act in time.",
+		highlights: [
+			"Attendance trends by class and week",
+			"Subject performance summaries",
+			"Topic insights from assessment evidence"
+		],
+		ctaLabel: "See analytics",
+		previewTitle: "Attendance trend"
 	}
 ];

@@ -1,12 +1,14 @@
-import { useRef, useState } from "react";
-import { features } from "@/content/marketing/features";
-import { Container } from "@/components/marketing/ui/container";
-import { SectionHeading } from "@/components/marketing/ui/section-heading";
-import { DashboardPreview } from "./dashboard-preview";
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import { features } from '@/content/marketing/features';
+import { ProductPreview } from './product-preview';
+
 export function ProductShowcase() {
 	const [active, setActive] = useState(0);
 	const tabs = useRef([]);
 	const tablist = useRef(null);
+
 	function activate(index) {
 		setActive(index);
 		const selected = tabs.current[index];
@@ -17,40 +19,76 @@ export function ProductShowcase() {
 		const left = selected.offsetLeft - (container.clientWidth - selected.clientWidth) / 2;
 		container.scrollTo({
 			left,
-			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+			behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 		});
 	}
+
 	function onKey(event, index) {
-		const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-		if (!direction && event.key !== "Home" && event.key !== "End") return;
+		const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+		if (!direction && event.key !== 'Home' && event.key !== 'End') return;
 		event.preventDefault();
-		const next = event.key === "Home" ? 0 : event.key === "End" ? features.length - 1 : (index + direction + features.length) % features.length;
+		const next = event.key === 'Home' ? 0 : event.key === 'End' ? features.length - 1 : (index + direction + features.length) % features.length;
 		activate(next);
 		tabs.current[next]?.focus();
 	}
-	return <section id="features" className="section product-section" aria-labelledby="features-title">
-      <Container>
-        <SectionHeading title="Everything your school needs, together." id="features-title" centered />
 
-        <div className="product-tabs" role="tablist" aria-label="Explore EduConnect features" ref={tablist}>
-          {features.map((feature, i) => <button key={feature.id} ref={(element) => {
-		tabs.current[i] = element;
-	}} id={`tab-${feature.id}`} role="tab" type="button" aria-selected={active === i} aria-controls={`panel-${feature.id}`} tabIndex={active === i ? 0 : -1} onClick={() => activate(i)} onKeyDown={(event) => onKey(event, i)}>
-              <span className="tab-number">0{i + 1}</span>
-              {feature.label}
-            </button>)}
-        </div>
+	return <section id="features" className="section features" aria-labelledby="features-title">
+		<div className="container">
+			<div className="section-heading section-heading--center">
+				<p className="eyebrow">Everything in one place</p>
+				<h2 id="features-title">Everything your school needs, together.</h2>
+				<p>Run the whole school day from one place — and keep parents in the loop.</p>
+			</div>
 
-        {features.map((feature, i) => <div key={feature.id} id={`panel-${feature.id}`} role="tabpanel" aria-labelledby={`tab-${feature.id}`} hidden={active !== i} tabIndex={0} className="product-panel feature-spotlight">
-            <div className="product-copy">
-              <h3>{feature.heading}</h3>
-              <p>{feature.description}</p>
-            </div>
-            <div className="product-preview">
-              <DashboardPreview view={feature.id} />
-            </div>
-          </div>)}
+			<div className="tabs" role="tablist" aria-label="Explore EduConnect features" ref={tablist}>
+				{features.map((feature, index) => <button
+					key={feature.id}
+					ref={(element) => { tabs.current[index] = element; }}
+					id={`tab-${feature.id}`}
+					className="tab"
+					role="tab"
+					type="button"
+					aria-selected={active === index}
+					aria-controls={`panel-${feature.id}`}
+					tabIndex={active === index ? 0 : -1}
+					onClick={() => activate(index)}
+					onKeyDown={(event) => onKey(event, index)}
+				>
+					<span className="tab-num">0{index + 1}</span>
+					{feature.label}
+				</button>)}
+			</div>
 
-      </Container>
-    </section>;
+			{features.map((feature, index) => <div
+				key={feature.id}
+				id={`panel-${feature.id}`}
+				className="panel"
+				role="tabpanel"
+				aria-labelledby={`tab-${feature.id}`}
+				hidden={active !== index}
+				tabIndex={0}
+			>
+				<div className="panel-grid">
+					<div className="panel-copy">
+						<p className="panel-eyebrow">{feature.audience}</p>
+						<h3>{feature.heading}</h3>
+						<p>{feature.description}</p>
+						<ul className="check-list" role="list">
+							{feature.highlights.map((highlight) => <li key={highlight}>
+								<span className="tick tick--gold"><Check className="icon" aria-hidden="true" /></span>
+								{highlight}
+							</li>)}
+						</ul>
+						<Link className="panel-link" to="/contact">
+							{feature.ctaLabel}
+							<ArrowRight className="icon" aria-hidden="true" />
+						</Link>
+					</div>
+					<div className="panel-preview">
+						<ProductPreview view={feature.id} />
+					</div>
+				</div>
+			</div>)}
+		</div>
+	</section>;
 }
