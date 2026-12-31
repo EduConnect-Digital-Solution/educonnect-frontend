@@ -19,7 +19,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes the deployable application to `dist/`. Vercel's SPA rewrite is declared in `vercel.json`; `public/_redirects` supports the existing alternate static-host flow.
+`npm run build` writes the deployable application to `dist/`. Vercel's SPA rewrite is declared in `vercel.json` and the Netlify equivalent lives in `netlify.toml`. Do not add `public/_redirects`: Cloudflare Workers static assets validate redirect rules server-side on deploy, so the SPA fallback is handled by `wrangler.jsonc` instead.
 
 ## Routes and implementation
 
@@ -56,7 +56,7 @@ Keep the review branch behind Vercel Deployment Protection. Repository code cann
 
 ### Cloudflare Workers
 
-The site is also a static-assets Cloudflare Worker. `wrangler.jsonc` points Wrangler at `dist/` and serves `index.html` for client-side routes (`/pricing`, `/contact`, `/legal-documents/...`), and `public/_redirects` remains in place for the alternate static-host flow.
+The site is also a static-assets Cloudflare Worker. `wrangler.jsonc` points Wrangler at `dist/` and serves `index.html` for client-side routes (`/pricing`, `/contact`, `/legal-documents/...`). Keep `_redirects` out of `public/` for Workers deploys; `netlify.toml` holds the equivalent Netlify SPA rewrite.
 
 ```bash
 npm ci

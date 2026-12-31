@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback for the Netlify deployment. Kept out of `public/_redirects` because
+# Cloudflare Workers static assets validate `_redirects` server-side during deploy.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
