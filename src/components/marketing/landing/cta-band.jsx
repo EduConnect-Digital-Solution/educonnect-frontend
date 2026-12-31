@@ -5,7 +5,7 @@ import { company, schoolApp } from '@/content/marketing/site';
 export function CtaBand() {
 	return <section className="cta-band" id="contact" aria-labelledby="cta-title">
 		<div className="container cta-grid">
-			<div className="cta-copy">
+			<div className="cta-copy" data-reveal>
 				<p className="eyebrow eyebrow--gold">Simple, term-based pricing</p>
 				<h2 id="cta-title">Ready to run a simpler school?</h2>
 				<p>See EduConnect with your own classes and fee structure. We'll show you the whole flow with your own school in mind.</p>
@@ -19,7 +19,7 @@ export function CtaBand() {
 				<p className="cta-note">{company.email} · {company.location} · Usually replies within one working day</p>
 			</div>
 
-			<div className="price-card">
+			<div className="price-card" data-reveal style={{ '--reveal-delay': '120ms' }}>
 				<div className="price-row">
 					<div>
 						<strong>Basic</strong>

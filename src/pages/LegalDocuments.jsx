@@ -120,7 +120,7 @@ export default function LegalDocuments() {
                 <summary>On this page</summary>
                 <div className="toc-links"><TocLinks headings={headings} /></div>
               </details>
-              <article className="legal-article">
+              <article className="legal-article" key={docId} data-reveal>
                 <p className="doc-kicker">{currentDoc.subtitle}</p>
                 <h1>{currentDoc.title}</h1>
                 <div className="legal-prose">
@@ -134,7 +134,7 @@ export default function LegalDocuments() {
 
       <section className="page-cta-wrap">
         <div className="container">
-          <div className="page-cta">
+          <div className="page-cta" data-reveal>
             <div>
               <p className="eyebrow eyebrow--gold">Questions about a policy?</p>
               <h2>Talk to us before you sign up.</h2>

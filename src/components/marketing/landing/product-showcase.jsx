@@ -34,13 +34,13 @@ export function ProductShowcase() {
 
 	return <section id="features" className="section features" aria-labelledby="features-title">
 		<div className="container">
-			<div className="section-heading section-heading--center">
+			<div className="section-heading section-heading--center" data-reveal>
 				<p className="eyebrow">Everything in one place</p>
 				<h2 id="features-title">Everything your school needs, together.</h2>
 				<p>Run the whole school day from one place — and keep parents in the loop.</p>
 			</div>
 
-			<div className="tabs" role="tablist" aria-label="Explore EduConnect features" ref={tablist}>
+			<div className="tabs" role="tablist" aria-label="Explore EduConnect features" ref={tablist} data-reveal style={{ '--reveal-delay': '90ms' }}>
 				{features.map((feature, index) => <button
 					key={feature.id}
 					ref={(element) => { tabs.current[index] = element; }}

@@ -5,6 +5,7 @@ import { ProductShowcase } from "@/components/marketing/landing/product-showcase
 import { HowItWorks } from "@/components/marketing/landing/how-it-works";
 import { FaqSection } from "@/components/marketing/landing/faq-section";
 import { CtaBand } from "@/components/marketing/landing/cta-band";
+import { FaqMotion } from "@/components/marketing/ui/faq-motion";
 
 export function Home() {
   return <PublicLayout title="Connected School Management">
@@ -14,5 +15,6 @@ export function Home() {
     <HowItWorks />
     <FaqSection />
     <CtaBand />
+    <FaqMotion />
   </PublicLayout>;
 }
